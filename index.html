@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112139">
+  <meta name="description" content="Aziz Express, votre service de livraison à Oujda. Rapide, sûr et fiable. Contactez-nous directement.">
+  <title>Aziz Express — Livraison à Oujda</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Aziz Express — Accueil">
+      <img src="assets/aziz-express-logo.png" alt="Logo Aziz Express">
+    </a>
+    <div class="header-location"><span class="status-dot"></span><span>Votre service de livraison à <strong>Oujda</strong></span></div>
+    <a class="header-call" href="tel:+212670908107"><span class="phone-icon">↗</span> Nous appeler</a>
+  </header>
+
+  <main id="accueil">
+    <section class="hero section-wrap">
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> LIVRAISON · OUJDA, MAROC</div>
+        <h1>Vos livraisons,<br><em>en toute confiance.</em></h1>
+        <p class="hero-description">Avec Aziz Express, vos colis et marchandises arrivent à destination avec attention. Un service de proximité, réactif et à votre écoute.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="tel:+212670908107">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            Appeler Aziz Express
+          </a>
+          <a class="btn btn-secondary" href="mailto:azizexpress@gmail.com">Envoyer un e-mail <span>↗</span></a>
+        </div>
+        <div class="hero-note">
+          <div class="note-symbol">✓</div>
+          <div><strong>Un contact direct, un service de proximité.</strong><small>À Oujda et ses environs</small></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="van-frame">
+          <img src="assets/aziz-express-van.jpg" alt="Véhicule de livraison aux couleurs d'Aziz Express">
+          <div class="van-caption"><span class="caption-line"></span><span>AZIZ EXPRESS <small>VOTRE PARTENAIRE LIVRAISON</small></span></div>
+        </div>
+        <div class="owner-card">
+          <div class="owner-photo"><img src="assets/responsable-aziz-express.webp" alt="Portrait du responsable d'Aziz Express"></div>
+          <div class="owner-info"><span>VOTRE INTERLOCUTEUR</span><strong>Le responsable</strong><small>À votre écoute</small></div>
+          <div class="owner-check">✓</div>
+        </div>
+        <div class="visual-stamp">RAPIDE <b>·</b> SÛR <b>·</b> FIABLE</div>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span></span> RESTONS EN CONTACT</div><h2>Besoin d'une livraison ?</h2></div>
+        <p>Contactez-nous directement. Nous serons ravis d'échanger avec vous.</p>
+      </div>
+      <div class="contact-cards">
+        <a class="contact-card" href="tel:+212670908107">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <span class="card-content"><small>TÉLÉPHONE</small><strong>06 70 90 81 07</strong><em>Appuyer pour appeler</em></span><span class="card-arrow">↗</span>
+        </a>
+        <a class="contact-card" href="mailto:azizexpress@gmail.com">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <span class="card-content"><small>ADRESSE E-MAIL</small><strong>azizexpress@gmail.com</strong><em>Appuyer pour écrire</em></span><span class="card-arrow">↗</span>
+        </a>
+        <a class="contact-card" href="https://www.google.com/maps/search/?api=1&query=Oujda%2C%20Maroc" target="_blank" rel="noopener">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span class="card-content"><small>LOCALISATION</small><strong>Oujda, Maroc</strong><em>Voir l'itinéraire</em></span><span class="card-arrow">↗</span>
+        </a>
+      </div>
+      <button class="save-contact" id="saveContact">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+        Enregistrer le contact
+      </button>
+    </section>
+
+    <section class="location-section section-wrap">
+      <div class="location-copy">
+        <div class="eyebrow"><span></span> NOTRE ZONE</div>
+        <h2>Au cœur<br>de <em>Oujda.</em></h2>
+        <p>Aziz Express est à votre service à Oujda et dans ses environs. Pour toute demande de livraison, contactez-nous : nous vous répondrons avec plaisir.</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Oujda%2C%20Maroc" target="_blank" rel="noopener">Explorer Oujda sur Google Maps <span>↗</span></a>
+        <div class="map-meta"><i></i> OUJDA, MAROC <b>/</b> SERVICE DE PROXIMITÉ</div>
+      </div>
+      <div class="map-card">
+        <div id="map" role="application" aria-label="Carte interactive centrée sur Oujda, Maroc"></div>
+        <div class="map-location-tag"><span class="map-tag-pin">●</span><span><strong>OUJDA</strong><small>Maroc · Zone de service</small></span></div>
+      </div>
+    </section>
+
+    <section class="final-cta section-wrap">
+      <div class="cta-logo"><img src="assets/aziz-express-logo.png" alt="Aziz Express"></div>
+      <div class="cta-copy"><h2>Confiez-nous votre livraison.</h2><p>Nous sommes à votre écoute.</p></div>
+      <a class="btn btn-cta" href="tel:+212670908107">Nous contacter <span>↗</span></a>
+      <div class="cta-decoration"></div>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap">
+    <span>© <span id="year"></span> AZIZ EXPRESS</span>
+    <span>RAPIDE · SÛR · FIABLE</span>
+    <a href="mailto:azizexpress@gmail.com">CONTACTER AZIZ EXPRESS ↗</a>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
