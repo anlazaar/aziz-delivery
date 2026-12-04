@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Aziz Express;;;
+FN:Aziz Express
+ORG:Aziz Express
+TITLE:Service de livraison
+TEL;TYPE=WORK,VOICE,CELL:+212670908107
+EMAIL;TYPE=WORK:azizbouhaddane5@gmail.com
+ADR;TYPE=WORK:;;;Oujda;;;Maroc
+URL:https://VOTRE-DOMAINE.ma/
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/express.aziz/
+X-SOCIALPROFILE;TYPE=whatsapp:https://wa.me/212670908107
+NOTE:Service de livraison à Oujda\, Maroc. WhatsApp : +212 6 70 90 81 07
+END:VCARD
