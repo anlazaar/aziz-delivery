@@ -6,7 +6,7 @@
   var CONTACT = {
     name: "Aziz Express",
     tel: "+212670908107",
-    email: "azizexpress@gmail.com"
+    email: "azizbouhaddane5@gmail.com",
   };
 
   // Année du pied de page
@@ -18,7 +18,9 @@
     if (!statusEl) return;
     statusEl.textContent = msg;
     clearTimeout(announce.t);
-    announce.t = setTimeout(function () { statusEl.textContent = ""; }, 4000);
+    announce.t = setTimeout(function () {
+      statusEl.textContent = "";
+    }, 4000);
   }
 
   /* ---------- Fiche contact (vCard) ---------- */
@@ -33,7 +35,7 @@
       "ADR;TYPE=WORK:;;;Oujda;;;Maroc",
       "URL:" + location.origin + location.pathname,
       "NOTE:Service de livraison à Oujda\\, Maroc",
-      "END:VCARD"
+      "END:VCARD",
     ].join("\r\n");
 
     var file = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
@@ -44,7 +46,9 @@
     document.body.appendChild(link);
     link.click();
     link.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
     announce("Fiche contact téléchargée.");
   }
 
@@ -59,11 +63,15 @@
   if (shareBtn && navigator.share) {
     shareBtn.hidden = false;
     shareBtn.addEventListener("click", function () {
-      navigator.share({
-        title: "Aziz Express — Livraison à Oujda",
-        text: "Aziz Express, votre service de livraison à Oujda : 06 70 90 81 07",
-        url: location.href
-      }).catch(function () { /* partage annulé */ });
+      navigator
+        .share({
+          title: "Aziz Express — Livraison à Oujda",
+          text: "Aziz Express, votre service de livraison à Oujda : 06 70 90 81 07",
+          url: location.href,
+        })
+        .catch(function () {
+          /* partage annulé */
+        });
     });
   }
 
@@ -90,8 +98,9 @@
 
   function mapUnavailable() {
     var span = mapEl.querySelector(".map-fallback span");
-    if (span) span.innerHTML =
-      'Carte indisponible. <a href="https://www.google.com/maps/search/?api=1&amp;query=Oujda%2C%20Maroc" target="_blank" rel="noopener">Ouvrir Oujda dans Google Maps</a>';
+    if (span)
+      span.innerHTML =
+        'Carte indisponible. <a href="https://www.google.com/maps/search/?api=1&amp;query=Oujda%2C%20Maroc" target="_blank" rel="noopener">Ouvrir Oujda dans Google Maps</a>';
   }
 
   function initMap() {
@@ -99,40 +108,63 @@
     mapLoaded = true;
     var timer = setTimeout(mapUnavailable, 10000);
     loadCss("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
-    loadScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", function () {
-      clearTimeout(timer);
-      mapEl.innerHTML = "";
-      var map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: false, tap: false })
-        .setView([CENTRE_OUJDA.lat, CENTRE_OUJDA.lng], 13);
+    loadScript(
+      "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+      function () {
+        clearTimeout(timer);
+        mapEl.innerHTML = "";
+        var map = L.map(mapEl, {
+          scrollWheelZoom: false,
+          zoomControl: false,
+          tap: false,
+        }).setView([CENTRE_OUJDA.lat, CENTRE_OUJDA.lng], 13);
 
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(map);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }).addTo(map);
 
-      L.control.zoom({ position: "topright" }).addTo(map);
+        L.control.zoom({ position: "topright" }).addTo(map);
 
-      var icon = L.divIcon({
-        className: "aziz-map-marker",
-        html: '<span class="marker-pulse"></span><span class="marker-core"></span>',
-        iconSize: [30, 30],
-        iconAnchor: [15, 15]
-      });
+        var icon = L.divIcon({
+          className: "aziz-map-marker",
+          html: '<span class="marker-pulse"></span><span class="marker-core"></span>',
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+        });
 
-      L.marker([CENTRE_OUJDA.lat, CENTRE_OUJDA.lng], { icon: icon, alt: "Aziz Express — Oujda" })
-        .addTo(map)
-        .bindPopup("<strong>Aziz Express</strong><br>Oujda, Maroc<br><small>Zone de service — centre-ville</small>");
-    }, function () { clearTimeout(timer); mapUnavailable(); });
+        L.marker([CENTRE_OUJDA.lat, CENTRE_OUJDA.lng], {
+          icon: icon,
+          alt: "Aziz Express — Oujda",
+        })
+          .addTo(map)
+          .bindPopup(
+            "<strong>Aziz Express</strong><br>Oujda, Maroc<br><small>Zone de service — centre-ville</small>",
+          );
+      },
+      function () {
+        clearTimeout(timer);
+        mapUnavailable();
+      },
+    );
   }
 
   if (mapEl) {
     if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting; })) {
-          io.disconnect();
-          initMap();
-        }
-      }, { rootMargin: "400px 0px" });
+      var io = new IntersectionObserver(
+        function (entries) {
+          if (
+            entries.some(function (e) {
+              return e.isIntersecting;
+            })
+          ) {
+            io.disconnect();
+            initMap();
+          }
+        },
+        { rootMargin: "400px 0px" },
+      );
       io.observe(mapEl);
     } else {
       initMap();
